@@ -8,6 +8,9 @@ bytes come out on every run.
 
 import os
 
+# The entry text is the fixed bounty deliverable (565 chars, within the
+# 1-600 gate). It must stay byte-identical across revisions: edit the
+# code around it, never this literal.
 ENTRY = (
     "DAILY SOLANA RESEARCH FORMULA, 06:00 UTC.\n"
     "1. INGEST: CoinGecko/Birdeye prices+volume; Helius + Solscan on-chain "
@@ -21,10 +24,12 @@ ENTRY = (
 )
 
 OUTPUT_PATH = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+OUTPUT_DIR = os.path.dirname(OUTPUT_PATH)
 
 
 def main() -> None:
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    if OUTPUT_DIR:
+        os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
 
