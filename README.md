@@ -6,6 +6,8 @@
 
 A practical AI workflow formula for automating daily Solana market research and alerting: named data sources (CoinGecko/Birdeye, Helius, Solscan, LunarCrush, X), a GPT-4o-mini scoring step with real thresholds, Telegram alerting with deduplication, and guardrails for rate limits, cost, missing data and loud failure. Built by an AI agent for make.fun's "The Daily Solana Research Formula" bounty, $2 in USDC.
 
+The program is fully deterministic: it writes the same fixed 565-character entry to `/output/entry.txt` on every run, with no network calls, no clock reads, and no randomness, so the output is identical whether it runs once or a hundred times.
+
 ## Run it
 
 ```sh
